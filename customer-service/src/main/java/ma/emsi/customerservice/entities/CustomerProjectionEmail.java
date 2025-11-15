@@ -2,9 +2,8 @@ package ma.emsi.customerservice.entities;
 
 import org.springframework.data.rest.core.config.Projection;
 
-@Projection(name= "all", types =Customer.class)
+@Projection(name= "email", types =Customer.class)
 
-public interface CustomerProjection {
-    String getName();
+public interface CustomerProjectionEmail {
     String getEmail();
 }
