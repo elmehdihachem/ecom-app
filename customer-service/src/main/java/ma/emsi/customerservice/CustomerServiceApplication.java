@@ -1,13 +1,16 @@
 package ma.emsi.customerservice;
 
+import ma.emsi.customerservice.config.CustomerConfigParams;
 import ma.emsi.customerservice.entities.Customer;
 import ma.emsi.customerservice.repository.CustomerRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
+@EnableConfigurationProperties(CustomerConfigParams.class)
 public class CustomerServiceApplication {
 
 	public static void main(String[] args) {
@@ -18,7 +21,7 @@ public class CustomerServiceApplication {
 	CommandLineRunner commandLineRunner(CustomerRepository customerRepository){
 		return args -> {
 			customerRepository.save(Customer.builder()
-					.name("Mohamed").email("ed@email.com")
+					.name("Mohamed").email("med@email.com")
 					.build());
 			customerRepository.save(Customer.builder()
 					.name("Mehdi").email("mehdi@email.com")
