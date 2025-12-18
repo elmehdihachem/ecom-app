@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 
 @Component({
@@ -9,15 +9,20 @@ import {HttpClient} from '@angular/common/http';
 })
 export class Products implements OnInit {
 
-  products : any;
-  constructor(private http:HttpClient) {
+  products: any;
+
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {
   }
+
   ngOnInit() {
-    this.http.get('http://localhost:8880/inventory-service/api/products?projection=fullProduct').subscribe({
-      next : (data)=>{
-        this.products=data;
+    this.http.get('http://localhost:8880/inventory-service/api/products').subscribe({
+      next: (data) => {
+        this.products = data;
+        this.cdr.detectChanges();
+
       },
-      error : (err)=>{}
-    });
+      error: (err) => {
+      }
+    })
   }
 }

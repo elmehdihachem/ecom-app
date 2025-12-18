@@ -1,4 +1,4 @@
-import { Component ,OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Router} from '@angular/router';
 
@@ -11,13 +11,15 @@ import {Router} from '@angular/router';
 export class Customers implements OnInit{
   customers :any;
 
-  constructor(private http:HttpClient, private router: Router) {
+  constructor(private http:HttpClient, private router: Router, private cdr: ChangeDetectorRef) {
 
   }
   ngOnInit(): void{
     this.http.get('http://localhost:8880/customer-service/api/customers?projection=fullCustomer').subscribe({
       next : (data)=>{
         this.customers=data;
+        this.cdr.detectChanges();
+
       },
       error : (err)=>{}
     });

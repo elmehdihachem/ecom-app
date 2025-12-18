@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {ActivatedRoute, Router} from '@angular/router';
 
@@ -12,7 +12,7 @@ export class Orders implements OnInit{
   orders :any;
   customerId!:number
 
-  constructor(private http:HttpClient, private router: Router, private route:ActivatedRoute) {
+  constructor(private http:HttpClient, private router: Router, private route:ActivatedRoute, private cdr: ChangeDetectorRef) {
     this.customerId=route.snapshot.params['customerId'];
 
   }
@@ -20,13 +20,15 @@ export class Orders implements OnInit{
     this.http.get('http://localhost:8880/billing-service/api/bills/search/byCustomerId?projection=fullOrder&customerId='+this.customerId).subscribe({
       next : (data)=>{
         this.orders=data;
+        this.cdr.detectChanges();
+
       },
       error : (err)=>{}
     });
   }
 
   getOrderDetails(o: any) {
-    this.router.navigateByUrl("/order-detqils/"+o.id);
+    this.router.navigateByUrl("/order-details/"+o.id);
 
   }
 }

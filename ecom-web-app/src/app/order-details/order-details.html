@@ -5,13 +5,13 @@
         <div class="card-header"> Order ID: {{orderId}}</div>
         <div class="card-body text-sm-start">
           <ul class="list-group">
-            <li class="list-group-item">Order Id :{{orderDetails.id}</li>
-            <li class="list-group-item">Date:{{orderDetails.customer.creatdAt | date : 'dd/MM/yyyy'}</li>
-            <li class="list-group-item">Status :{{orderDetails.status}</li>
+            <li class="list-group-item">Order Id :{{orderDetails.id}}</li>
+            <li class="list-group-item">Date:{{orderDetails.billingDate | date : 'dd/MM/yyyy'}}</li>
+            <li class="list-group-item">Status :{{orderDetails.status}}</li>
 
-            <li class="list-group-item">Customer Id :{{orderDetails.customer.id}</li>
-            <li class="list-group-item">Customer Name:{{orderDetails.customer.name}</li>
-            <li class="list-group-item">Customer Email :{{orderDetails.customer.email}</li>
+            <li class="list-group-item">Customer Id :{{orderDetails.customer.id}}</li>
+            <li class="list-group-item">Customer Name:{{orderDetails.customer.name}}</li>
+            <li class="list-group-item">Customer Email :{{orderDetails.customer.email}}</li>
 
 
 
@@ -35,7 +35,7 @@
             <tbody>
             <tr *ngFor="let pi of orderDetails.productItems">
               <td>{{pi.product.id}}</td>
-              <td>{{pi.product.id}}</td>
+              <td>{{pi.product.name}}</td>
               <td>{{pi.quantity}}</td>
               <td class="text-end">{{pi.price | number : '.2'}}</td>
               <td class="text-end">{{pi.discount | number : '.2'}}</td>

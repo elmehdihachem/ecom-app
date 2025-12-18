@@ -2,14 +2,13 @@
   <table class="table" *ngIf="orders">
     <thead>
     <tr>
-      <th>ID</th> <th>Date</th> <th>Staus</th>  <th>CustumerId</th>
+      <th>ID</th> <th>Date</th> <th>CustumerId</th>
     </tr>
     </thead>
     <tbody>
-    <tr *ngFor="let o of orders._embedded.orders">
+    <tr *ngFor="let o of orders._embedded.bills">
       <td>{{o.id}}</td>
-      <td>{{o.createdAt |date: 'dd/MM/yyyy'}}</td>
-      <td>{{o.statut}}</td>
+      <td>{{o.billingDate |date: 'dd/MM/yyyy'}}</td>
       <td>{{o.customerId}}</td>
 
       <td>

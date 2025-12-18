@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './app.css'
 })
 export class App {
-  protected title = 'ecom-web-app';
+  title = 'ecom-web-app';
 }
