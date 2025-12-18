@@ -17,4 +17,12 @@ public class Bill {
     @OneToMany(mappedBy = "bill")
     private List<ProductItem> productItems= new ArrayList<>();
     @Transient private Customer customer;
+
+    public double getTotal() {
+        double somme=0;
+        for (ProductItem pi : productItems) {
+            somme+=pi.getAmount();
+        }
+       return somme;
+    }
 }

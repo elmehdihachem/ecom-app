@@ -1,0 +1,20 @@
+<div class="container" xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
+  <table class="table" *ngIf="products">
+    <thead>
+    <tr>
+      <th>ID</th> <th>Name</th> <th>Price</th> <th>Quantity</th>
+    </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products._embedded.products">
+        <td>{{p.id}}</td>
+        <td>{{p.name}}</td>
+        <td>{{p.price}}</td>
+        <td>{{p.quantity}}</td>
+      </tr>
+
+
+
+    </tbody>
+  </table>
+</div>

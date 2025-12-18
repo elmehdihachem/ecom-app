@@ -21,4 +21,8 @@ public class ProductItem {
 
     @Transient
     private Product product;
+
+    public double getAmount() {
+        return unitPrice * quantity;
+    }
 }
